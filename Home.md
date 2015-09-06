@@ -1,10 +1,38 @@
 Welcome to the RhinoBird wiki!
 
+RhinoBird is consisted by multiple micro-services. We use a Gateway to map the request from browser to the actual service, by a simple URL replacing rule.
+
+The first level sub URL is the plugin-name, and will be removed after passing the gateway.
+
+E.x.
+
+Before gateway: http://gateway-domain-name/plugin-name/**actual/url**  
+After gateway: http://plugin-domain-name/**actual/url**  
+
+```
+                        +-----------+                         
+                        |  Browser  |                         
+                        +-----+-----+                         
+                              |                               
+                              |                               
+                              | http://rhinobird/file/files/id
+                              |                               
+                              |                               
+                        +-----+-----+                         
+                        |  Gateway  |                         
+                        +----+-+----+                         
+                             | |                              
+                             | |                              
+http://fileplugin/files/id   | |                              
+                             | |                              
+                             | |                              
+                             | |                              
+      +-------------+        | |       +-----------+          
+      | File plugin +--------+ +-------+ IM plugin |          
+      +-------------+                  +-----------+          
+```
+
 ### Setup development environment
-
-RhinoBird uses a customized gateway to distribute requests to different services.
-
-It maps URL `http://rhinobird.domain.name/[service]/resource` to `http://[service location]/resource`.
 
 In order to setup the development environment, we should start a gateway, and access the application through the gateway URL.
 
@@ -33,4 +61,4 @@ Check other plugins' projects that you need to develop, and start them by their 
 
 #### Map the mock gateway to services
 
-Configure `plugins.json` in mock gateway to map the service name to different URLs
+Configure `plugins.json` in mock gateway to map the service name to different URLs.
